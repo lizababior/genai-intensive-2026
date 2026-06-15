@@ -1,0 +1,32 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.python-version
+
+# uv
+.uv/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Environment / secrets
+.env
+.env.*
+*.key
+secrets.*
+
+# OS / editor
+.DS_Store
+.idea/
+.vscode/
+
+# Data / model artifacts
+*.ckpt
+*.pt
+*.bin
+data/
+outputs/
+
+materials/
