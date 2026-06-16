@@ -1,14 +1,12 @@
-# Day 1
+# Day 1 — Introduction to Agents & Vibe Coding
 
-_Course date: June 15, 2026_
+_June 15, 2026 · chatbots → autonomous agents; natural language as the primary programming interface._
 
-## Brief
+## Materials
+- [Whitepaper: The New SDLC with Vibe Coding](https://www.kaggle.com/whitepaper-the-new-SDLC-with-vibe-coding)
 
-_TBD — paste the assignment here once released._
-
-## Deliverables
-
-- [ ] 
+## Hands-on tasks
+- [X] [Codelab: Getting started with Google Antigravity](https://codelabs.developers.google.com/getting-started-google-antigravity#0)
+- [ ] [Codelab: Deploy from AI Studio to Cloud Run](https://codelabs.developers.google.com/deploy-from-aistudio-to-run?hl=en#0)
 
 ## Notes
-
