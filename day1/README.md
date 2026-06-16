@@ -7,6 +7,6 @@ _June 15, 2026 · chatbots → autonomous agents; natural language as the primar
 
 ## Hands-on tasks
 - [X] [Codelab: Getting started with Google Antigravity](https://codelabs.developers.google.com/getting-started-google-antigravity#0)
-- [ ] [Codelab: Deploy from AI Studio to Cloud Run](https://codelabs.developers.google.com/deploy-from-aistudio-to-run?hl=en#0)
+- [X] [Codelab: Deploy from AI Studio to Cloud Run](https://codelabs.developers.google.com/deploy-from-aistudio-to-run?hl=en#0)
 
 ## Notes
