@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- SEO Best Practices -->
+    <title>BigQuery Release Notes Dashboard & X Share Hub</title>
+    <meta name="description" content="Browse, search, and filter the latest Google Cloud BigQuery release notes. Easily compose and share updates on X (formerly Twitter) with a modern developer hub experience.">
+    <link rel="canonical" href="http://localhost:5001/" />
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" integrity="sha512-iecdLmaskl7CVkqkXNQ/ZH/XLlvWZOJyj7Yy7tcenmpD1ypASozpmT/E0iPtmFIB46ZmdtAc9eNBvH0H/ZpiBw==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    
+    <!-- CSS -->
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body class="dark-theme">
+    <!-- Ambient background glow elements for rich aesthetics -->
+    <div class="glow-bg-1"></div>
+    <div class="glow-bg-2"></div>
+
+    <div class="app-container">
+        <!-- Header -->
+        <header class="app-header">
+            <div class="logo-area">
+                <div class="bq-logo-icon">
+                    <i class="fa-solid fa-database"></i>
+                </div>
+                <div class="brand-text">
+                    <h1>BigQuery <span>Release Hub</span></h1>
+                    <p class="subtitle">Live tracking & social sharing for Google Cloud BigQuery developers</p>
+                </div>
+            </div>
+            
+            <!-- Quick stats widgets -->
+            <div class="stats-board">
+                <div class="stat-card" id="stat-total">
+                    <div class="stat-value">--</div>
+                    <div class="stat-label">Total Updates</div>
+                </div>
+                <div class="stat-card" id="stat-features">
+                    <div class="stat-value text-feature">--</div>
+                    <div class="stat-label">Features</div>
+                </div>
+                <div class="stat-card" id="stat-issues">
+                    <div class="stat-value text-issue">--</div>
+                    <div class="stat-label">Issues</div>
+                </div>
+                <div class="stat-card" id="stat-cached">
+                    <div class="stat-value time-val">--</div>
+                    <div class="stat-label">Last Sync</div>
+                </div>
+            </div>
+        </header>
+
+        <!-- Main Controls Panel -->
+        <section class="controls-panel" aria-label="Filters and Actions">
+            <div class="search-wrapper">
+                <i class="fa-solid fa-magnifying-glass search-icon"></i>
+                <input type="text" id="search-input" placeholder="Search updates (e.g. Gemini, partition, UDF)..." aria-label="Search updates">
+                <button id="clear-search-btn" class="clear-btn" aria-label="Clear search">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+
+            <div class="filter-actions-row">
+                <!-- Tabs for Category Filtering -->
+                <nav class="category-tabs" aria-label="Category filter">
+                    <button class="tab-btn active" data-category="all">All</button>
+                    <button class="tab-btn" data-category="Feature">Features</button>
+                    <button class="tab-btn" data-category="Issue">Issues</button>
+                    <button class="tab-btn" data-category="Change">Changes</button>
+                    <button class="tab-btn" data-category="Breaking">Breaking</button>
+                    <button class="tab-btn" data-category="Announcement">Announcements</button>
+                </nav>
+
+                <!-- Refresh Button with spinner -->
+                <button id="refresh-btn" class="primary-btn refresh-btn" aria-label="Refresh release notes">
+                    <i class="fa-solid fa-rotate refresh-icon" id="refresh-icon"></i>
+                    <span>Refresh Feed</span>
+                </button>
+            </div>
+        </section>
+
+        <!-- Release Notes Grid/Container -->
+        <main class="releases-view">
+            <!-- Loading Skeleton Screen -->
+            <div id="loading-state" class="loading-state hidden">
+                <div class="skeleton-card"></div>
+                <div class="skeleton-card"></div>
+                <div class="skeleton-card"></div>
+            </div>
+
+            <!-- Error State -->
+            <div id="error-state" class="error-state hidden">
+                <div class="error-icon">
+                    <i class="fa-solid fa-triangle-exclamation"></i>
+                </div>
+                <h3>Failed to load release notes</h3>
+                <p id="error-message">Could not fetch updates from the feed source.</p>
+                <button id="retry-btn" class="retry-btn">Try Again</button>
+            </div>
+
+            <!-- Empty State -->
+            <div id="empty-state" class="empty-state hidden">
+                <div class="empty-icon">
+                    <i class="fa-solid fa-folder-open"></i>
+                </div>
+                <h3>No updates match your filters</h3>
+                <p>Try searching for a different keyword or choosing another category.</p>
+                <button id="reset-filters-btn" class="reset-btn">Reset Filters</button>
+            </div>
+
+            <!-- Releases Cards List -->
+            <div id="releases-container" class="releases-container">
+                <!-- Dynamically populated via JavaScript -->
+            </div>
+        </main>
+
+        <!-- Footer -->
+        <footer class="app-footer">
+            <p>© 2026 BigQuery Release Hub. All data is fetched live from Google Cloud Platform release feeds.</p>
+            <p>Made with <i class="fa-solid fa-heart heart-icon"></i> for BigQuery developers.</p>
+        </footer>
+    </div>
+
+    <!-- Glassmorphic Tweet Composer Modal -->
+    <div id="tweet-modal" class="modal-overlay hidden" aria-modal="true" role="dialog">
+        <div class="modal-card">
+            <div class="modal-header">
+                <h2><i class="fa-brands fa-x-twitter"></i> Compose Post</h2>
+                <button id="close-modal-btn" class="close-modal-btn" aria-label="Close composer">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+            
+            <div class="modal-body">
+                <!-- Developer Mock Profile Info -->
+                <div class="composer-profile">
+                    <div class="avatar">
+                        <i class="fa-solid fa-user-gear"></i>
+                    </div>
+                    <div class="profile-details">
+                        <span class="profile-name">Cloud Architect</span>
+                        <span class="profile-handle">@gcp_dev</span>
+                    </div>
+                </div>
+
+                <!-- Tweet Textarea Box -->
+                <div class="textarea-container">
+                    <textarea id="tweet-textarea" rows="6" placeholder="What's happening?"></textarea>
+                    <div class="textarea-glow"></div>
+                </div>
+
+                <!-- Character Warning Alert -->
+                <div id="tweet-warning" class="tweet-warning hidden">
+                    <i class="fa-solid fa-circle-exclamation"></i>
+                    <span>Character limit exceeded! X posts are limited to 280 characters.</span>
+                </div>
+
+                <!-- Live Preview Card inside Modal -->
+                <div class="tweet-preview-card">
+                    <div class="preview-badge" id="preview-badge">FEATURE</div>
+                    <div class="preview-date" id="preview-date">June 15, 2026</div>
+                    <p class="preview-snippet" id="preview-snippet"></p>
+                </div>
+            </div>
+
+            <div class="modal-footer">
+                <!-- Interactive SVG progress ring for character count -->
+                <div class="char-count-group">
+                    <svg class="progress-ring" width="36" height="36">
+                        <circle class="progress-ring__circle-bg" stroke="rgba(255,255,255,0.1)" stroke-width="3" fill="transparent" r="14" cx="18" cy="18"/>
+                        <circle class="progress-ring__circle" id="progress-circle" stroke="#1D9BF0" stroke-width="3" fill="transparent" r="14" cx="18" cy="18"/>
+                    </svg>
+                    <span id="char-count" class="char-count">280</span>
+                </div>
+
+                <div class="modal-actions">
+                    <button id="cancel-tweet-btn" class="secondary-btn">Cancel</button>
+                    <button id="post-tweet-btn" class="primary-btn tweet-btn">
+                        <i class="fa-brands fa-x-twitter"></i>
+                        <span>Post on X</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- JS -->
+    <script src="/static/js/main.js"></script>
+</body>
+</html>
