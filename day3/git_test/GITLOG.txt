@@ -1,0 +1,17 @@
+commit 340336286cc7d986c203ce44d5f0b6d858b1c8dc
+Author: Lizaveta Babior <liza.babior@gmail.com>
+Date:   Thu Jun 18 10:47:53 2026 -0700
+
+    feat(auth): implement login with google
+
+ auth.py | 18 ++++++++++++++++++
+ 1 file changed, 18 insertions(+)
+
+commit bbcd4ae1602bd2d52fd71cc38bb33198e22ca5c9
+Author: Lizaveta Babior <liza.babior@gmail.com>
+Date:   Thu Jun 18 10:45:06 2026 -0700
+
+    Initial commit
+
+ auth.py | 2 ++
+ 1 file changed, 2 insertions(+)
